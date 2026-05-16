@@ -1,0 +1,43 @@
+<view class="container" bindtouchstart="touchStart" bindtouchend="touchEnd" catchtouchmove="touchMove">
+  <view class="header">
+    <view class="title">2048</view>
+    <view class="scores">
+      <view class="score-container">
+        <view class="score-title">得分</view>
+        <view class="score-value">{{score}}</view>
+      </view>
+      <view class="score-container">
+        <view class="score-title">最高分</view>
+        <view class="score-value">{{bestScore}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="game-container">
+    <view class="grid-container">
+      <view wx:for="{{[0,1,2,3]}}" wx:for-item="r" wx:key="r" class="grid-row">
+        <view wx:for="{{[0,1,2,3]}}" wx:for-item="c" wx:key="c" class="grid-cell"></view>
+      </view>
+    </view>
+
+    <view class="tile-container">
+      <view wx:for="{{tiles}}" wx:key="id" class="tile tile-{{item.value}} tile-position-{{item.r}}-{{item.c}} {{item.merged ? 'tile-merged' : ''}}">
+        <view class="tile-inner">{{item.value}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{over}}" class="game-message game-over">
+      <text>游戏结束！</text>
+      <view class="restart-btn" catchtap="restart">再试一次</view>
+    </view>
+
+    <view wx:if="{{won && !over}}" class="game-message game-won">
+      <text>你赢了！</text>
+      <view class="restart-btn" catchtap="continueGame">继续挑战</view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <view class="restart-btn" catchtap="restart">开始新游戏</view>
+  </view>
+</view>
